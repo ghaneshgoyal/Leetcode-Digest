@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        width: 340px;
+        margin: 0;
+        padding: 14px;
+        background: #0b0f14;
+        color: #e6edf3;
+        font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #8b9bab;
+        margin: 14px 0 8px;
+      }
+      label {
+        display: block;
+        color: #8b9bab;
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: #0f161d;
+        border: 1px solid #24313f;
+        color: #e6edf3;
+        border-radius: 7px;
+        padding: 6px 8px;
+        font-family: inherit;
+        font-size: 12px;
+        margin-bottom: 8px;
+      }
+      textarea {
+        min-height: 80px;
+        font-family: Consolas, monospace;
+        resize: vertical;
+      }
+      button {
+        border: 1px solid #24313f;
+        background: #1a2430;
+        color: #e6edf3;
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #22c55e;
+        border-color: #22c55e;
+        color: #06210f;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .status {
+        margin-top: 10px;
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-size: 12px;
+        border: 1px solid #5c4a1c;
+        background: #241f10;
+        color: #f3cf72;
+      }
+      .status.ok {
+        border-color: #1e5136;
+        background: #0f2418;
+        color: #7fe3aa;
+      }
+      .status.error {
+        border-color: #5b2b2b;
+        background: #241214;
+        color: #f8a5a5;
+      }
+      button.sync {
+        width: 100%;
+        margin-top: 8px;
+        border-color: #2b6cb0;
+        background: #12304d;
+        color: #b9dcff;
+      }
+      .hint {
+        margin: 6px 0 0;
+        color: #8b9bab;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LeetCode Digest</h1>
+
+    <label for="title">Title</label>
+    <input id="title" placeholder="Two Sum" />
+
+    <div class="row">
+      <div>
+        <label for="lc">LC #</label>
+        <input id="lc" type="number" min="1" />
+      </div>
+      <div>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option>Easy</option>
+          <option selected>Medium</option>
+          <option>Hard</option>
+        </select>
+      </div>
+      <div>
+        <label for="language">Language</label>
+        <input id="language" value="C++" />
+      </div>
+    </div>
+
+    <label for="url">URL</label>
+    <input id="url" placeholder="https://leetcode.com/problems/..." />
+
+    <label for="code">Code</label>
+    <textarea id="code" placeholder="Paste your accepted code"></textarea>
+
+    <div class="row">
+      <button id="capture">Read from page</button>
+      <button id="save" class="primary">Save to digest</button>
+    </div>
+
+    <button id="syncAll" class="sync">Sync all solved questions</button>
+    <p class="hint">Uses the open leetcode.com tab and your login session. No password needed.</p>
+
+    <h2>Server</h2>
+    <label for="backend">Backend URL</label>
+    <input id="backend" placeholder="http://localhost:5000" />
+    <label for="token">Sync token</label>
+    <input id="token" type="password" placeholder="From Settings page" />
+    <button id="saveSettings">Save connection</button>
+
+    <div id="status" class="status" hidden></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
